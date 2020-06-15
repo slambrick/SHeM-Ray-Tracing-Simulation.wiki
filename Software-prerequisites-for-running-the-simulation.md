@@ -2,7 +2,7 @@
 
 The simulation is written largely in MATLAB `.m` code, the current version has successfully been run on R2019b.
 
-The simulation makes use of the [Parallel Computing Toolbox](https://uk.mathworks.com/products/parallel-computing.html), the [Image Processing Toolbox](https://uk.mathworks.com/products/image.html), and the [Phased Array System Toolbox](https://uk.mathworks.com/products/phased-array.html). However, dependence on these can easily be removed and the simulation will still work (though slower and there will be no method for displaying the results for 2D simulations).
+The simulation makes use of the [Parallel Computing Toolbox](https://uk.mathworks.com/products/parallel-computing.html), the [Image Processing Toolbox](https://uk.mathworks.com/products/image.html), the [Instrument Control Software](https://uk.mathworks.com/products/instrument.html), and the [Phased Array System Toolbox](https://uk.mathworks.com/products/phased-array.html). However, dependence on these can easily be removed and the simulation will still work (though slower and there will be no method for displaying the results for 2D simulations).
 
 ## Compiling MEX files
 
