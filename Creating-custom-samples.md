@@ -9,5 +9,4 @@ Samples need to made in a particular way for use with the ray tracing simulation
 
 Choose the x-z plane to draw the base of the sample on, this is important, if another plane is chose the sample will not be imaged with the simulation. This is due to the coordinate system of the simulation that uses the y axis as the direction normal to the pinhole plate.
 
-[[https://github.com/slambrick/SHeM-Ray-Tracing-Simulation/tree/master/documentation_images/Annotation_2020-05-26_160335.png|alt=Select the correct face]]
-
+![Select the correct face](https://github.com/slambrick/SHeM-Ray-Tracing-Simulation/tree/master/documentation_images/Annotation_2020-05-26_160335.png)
