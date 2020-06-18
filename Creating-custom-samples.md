@@ -17,4 +17,14 @@ The base should be thicker the depth of the deepest feature on the sample. If th
 
 [[https://github.com/slambrick/SHeM-Ray-Tracing-Simulation/blob/master/documentation_images/Annotation_2020-05-26_160413.png|alt=Selecting the correct face]]
 
+## Drawing the sample
 
+Once a base has been created the sample can be drawn on the top of. Make sure to draw the sample on the *positive y* side of the sample base. 
+
+The sample may be drawn using any of the 3D tools, but it should be remembered that overly complex samples will result in slow computation and that curved surfaces will not be rendered accurately without using many triangles to represent them.
+
+[[https://github.com/slambrick/SHeM-Ray-Tracing-Simulation/blob/master/documentation_images/Annotation_2020-05-26_160130.png|alt=Selecting the correct face]]
+
+## Saving the sample
+
+## Importing the sample into Matlab
