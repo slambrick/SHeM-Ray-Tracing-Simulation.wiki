@@ -32,6 +32,6 @@ To export the sample for simulation (also save in the native CAD format for late
 | table | table column 2 |
 | ----- | -------------- |
 | something | something else |
-| [[https://github.com/slambrick/SHeM-Ray-Tracing-Simulation/blob/master/documentation_images/Annotation_2020-05-26_160148.png|alt=Selecting the correct face]] | [[https://github.com/slambrick/SHeM-Ray-Tracing-Simulation/blob/master/documentation_images/Annotation_2020-05-26_160227.png|alt=Selecting the correct face]] |
+| ![[https://github.com/slambrick/SHeM-Ray-Tracing-Simulation/blob/master/documentation_images/Annotation_2020-05-26_160148.png|alt=Selecting the correct face]] | ![[https://github.com/slambrick/SHeM-Ray-Tracing-Simulation/blob/master/documentation_images/Annotation_2020-05-26_160227.png|alt=Selecting the correct face]] |
 
 ## Importing the sample into Matlab
