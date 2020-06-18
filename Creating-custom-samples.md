@@ -23,7 +23,7 @@ Once a base has been created the sample can be drawn on the top of. Make sure to
 
 The sample may be drawn using any of the 3D tools, but it should be remembered that overly complex samples will result in slow computation and that curved surfaces will not be rendered accurately without using many triangles to represent them.
 
-[[documentation_images/Annotation_2020-05-26_160130.png|alt=Selecting the correct face]]
+[[master/documentation_images/Annotation_2020-05-26_160130.png|alt=Selecting the correct face]]
 
 ## Saving the sample
 
