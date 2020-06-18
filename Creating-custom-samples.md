@@ -29,9 +29,7 @@ The sample may be drawn using any of the 3D tools, but it should be remembered t
 
 To export the sample for simulation (also save in the native CAD format for later editing) select an STL file and then selection 'options' and make sure a binary output with mm units is chosen. You may change the 'resolution' of the triangulation: this is relevant where curved surfaces are present, 'Low' is recommended for a first simulation.
 
-[[https://github.com/slambrick/SHeM-Ray-Tracing-Simulation/blob/master/documentation_images/Annotation_2020-05-26_160148.png|alt=Selecting the correct face]] 
-
-[[https://github.com/slambrick/SHeM-Ray-Tracing-Simulation/blob/master/documentation_images/Annotation_2020-05-26_160227.png|alt=Selecting the correct face]]
+| ![](https://github.com/slambrick/SHeM-Ray-Tracing-Simulation/blob/master/documentation_images/Annotation_2020-05-26_160148.png) | ![](https://github.com/slambrick/SHeM-Ray-Tracing-Simulation/blob/master/documentation_images/Annotation_2020-05-26_160227.png) |
 
 ## Importing the sample into the ray-tracing
 
