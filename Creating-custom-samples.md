@@ -33,4 +33,12 @@ To export the sample for simulation (also save in the native CAD format for late
 
 [[https://github.com/slambrick/SHeM-Ray-Tracing-Simulation/blob/master/documentation_images/Annotation_2020-05-26_160227.png|alt=Selecting the correct face]]
 
-## Importing the sample into Matlab
+## Importing the sample into the ray-tracing
+
+Once an STL file has been created it can be put in a directory close to the ray tracing source code. Then it must be specified in the ray_tracing_parameters.txt file, the path (relative or absolute) and file name should not include any spaces.
+
+There are other parameters associated with the sample that need to be specified in the text file and there are further more in-depth modifications that can be made in the main simulation script .
+
+In terms of sample placement the code places the ‘interesting’ part of the sample in the centre of the image. The ‘interesting part is all the vertices that are not part of the square base of the sample, this is usually a good starting point but you may wish to move your sample slightly, which can be done using a series of Matlab commands. 
+
+Within the parameter text file there will be a section entitled ‘Set up your sample’. The final parameter is the relative (or absolute) path to STL file. The second parameter sets the scattering distribution from the sample, there are currently 4 options. The first parameter must be set to ‘custom’ if you are to use your own sample. Finally the working distance for the sample must be set (in mm), this is the distance from the pinhole plate to the top most part of the sample; there is a separate ‘design working distance’ parameter which helps define the geometry of the simulated microscope, these two should probably be of a similar magnitude.
