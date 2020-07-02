@@ -11,3 +11,7 @@ There are a number of scattering distributions built into the ray tracing. Given
 # Diffractive scattering
 
 # Debye-Waller scattering
+
+## Debye-Waller specular
+
+## Debye-Waller diffraction
