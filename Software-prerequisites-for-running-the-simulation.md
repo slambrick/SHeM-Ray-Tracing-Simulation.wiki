@@ -6,14 +6,12 @@ The simulation makes use of the [Parallel Computing Toolbox](https://uk.mathwork
 
 ## Compiling MEX files
 
-The core ray tracing element of the simulation is performed using C code that must be compiled for the particular system being used. The compilation is achieved using MEX. The GNU scientific library (GSL) is also used, in particular the random number generator library, `gsl/gsl_rng.h`. In order to run the simulation the GSL for C must be installed, for compilation the development library for the GSL must also be installed (the development packes are needed for compiling code that uses the GSL). In Ubuntu 17.10 the development packages is called `libgsl-dev` and the non-development packages are dependent on it.
-
+The core ray tracing element of the simulation is performed using C code that must be compiled for the particular system being used. The compilation is achieved using MEX.
 Compilation has been tested successfully using:
 
  - Windows 10 with the [MATLAB Support for MinGW-w64 C/C++ Compiler](https://uk.mathworks.com/matlabcentral/fileexchange/52848-matlab-support-for-mingw-w64-c-c-compiler) Add-On
  - Fedora 31 with gcc 9.3.1
  - Ubuntu 18.04 with gcc 7.5.0
- - 
 
 It should be noted that only only some gcc versions are officially supported with MATLAB and MEX,this has not been found to be an issue with the simulation.
 
