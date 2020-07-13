@@ -12,6 +12,7 @@ Compilation has been tested successfully using:
  - Windows 10 with the [MATLAB Support for MinGW-w64 C/C++ Compiler](https://uk.mathworks.com/matlabcentral/fileexchange/52848-matlab-support-for-mingw-w64-c-c-compiler) Add-On
  - Fedora 31 with gcc 9.3.1
  - Ubuntu 18.04 with gcc 7.5.0
+ - Reported second hand to be working on Mac OS
 
 It should be noted that only only some gcc versions are officially supported with MATLAB and MEX,this has not been found to be an issue with the simulation.
 
