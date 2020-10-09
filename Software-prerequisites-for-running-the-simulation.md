@@ -6,10 +6,10 @@ The simulation makes use of the [Parallel Computing Toolbox](https://uk.mathwork
 
 ## Compiling MEX files
 
-The core ray tracing element of the simulation is performed using C code that must be compiled for the particular system being used. Only standard C libraries are used in the simulation, all other source code is provided, in general the code has been written to conform with the C99 standard. The compilation is achieved using MEX.
+The core ray tracing element of the simulation is performed using C code that must be compiled for the particular system being used. Only standard C libraries are used in the simulation, all other source code is provided, in general the code has been written to conform with the C99 standard and the GCC compiler. The compilation is achieved using MEX.
 Compilation has been tested successfully using:
 
- - Windows 10 with the [MATLAB Support for MinGW-w64 C/C++ Compiler](https://uk.mathworks.com/matlabcentral/fileexchange/52848-matlab-support-for-mingw-w64-c-c-compiler) Add-On
+ - Windows 10 with the [MATLAB Support for MinGW-w64 C/C++ Compiler](https://uk.mathworks.com/matlabcentral/fileexchange/52848-matlab-support-for-mingw-w64-c-c-compiler) Add-On. Using Visual C++ will not work.
  - Fedora 31 with gcc 9.3.1
  - Ubuntu 18.04 with gcc 7.5.0
  - Reported second hand to be working on Mac OS
@@ -25,6 +25,8 @@ A few libraries and external codes are used along with the ray tracing simulatio
 A small pure C library is used for the random number generation [mtwister](https://github.com/ESultanik/mtwister). The use of a pure C library makes the code portable between operating systems.
 
 ### Parfor progress bar
+
+The progress bar code requires the [Instrument control toolbox](https://www.mathworks.com/products/instrument.html) for Matlab in order to run.
 
 ### Reading of stl files 
 
