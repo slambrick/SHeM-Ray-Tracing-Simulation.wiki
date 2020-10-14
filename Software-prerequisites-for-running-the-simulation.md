@@ -24,6 +24,8 @@ A few libraries and external codes are used along with the ray tracing simulatio
 
 A small pure C library is used for the random number generation [mtwister](https://github.com/ESultanik/mtwister). The use of a pure C library makes the code portable between operating systems.
 
+The library has been edited so that all functions return void allowing them to be run as kernels on Nivida CUDA GPUs.
+
 ### Parfor progress bar
 
 The progress bar code requires the [Instrument control toolbox](https://www.mathworks.com/products/instrument.html) for Matlab in order to run.
