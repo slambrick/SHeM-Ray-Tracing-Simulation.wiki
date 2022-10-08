@@ -1,221 +1,165 @@
-This file walks through the parameters of the simulation.
+This file walks through the parameters of the primary simulation: `performScan.m`. Note that 
+this does not cover secondary uses of the simulation, e.g. `perofrmScattering.m`.
 
-## General parameters
+The parameter file includes comments that are ignored by the parser, these are indicated with
+a `%` at the start of the line.
 
-Here some general simulation parameters are specified. The maximum number of sample
-scatters per ray can be specified. If the simulation is being run on a computer/
-operating system for the first time then it is important to set `recompile` to
-be `true`. If the MEX files are not compiled for the system being used then the simulation can't run. The type of scan being performed is also specified.
+## Your virtual microscope
+
+The first block of parameters specifies key parameters about the virtual microscope
+you wish to simulate. The first choice is the model of simulation, one that includes
+a CAD model of the pinhole-plate, or a slightly simpler model that is more flexible.
+If in doubt go for one of the simpler models unless you want directly quantitatively comparable data.
+
+CAD models:
+
+- `cambridge`, the 'original' Cambridge pinhole-plate design (no longer used after April 2019)
+- `angular resolution`, the 1st 'high angular resolution design in Cambridge
+- `cambridge new`, 2nd generation Cambridge pinhole-plate (mostly used April 2019-October 2020)
+- `normal incidence 3mm`, an plate that adapts the Cambridge A-SHeM for normal incidence, e.g. for 3D reconstructions
+- `crude annular`, a conceptual model of a pinhole plate with an 'annular' detector aperture
+
+Additional CAD models may be included by adding to this list by including a new model and an appropriate function to import them.
+
+Simpler models:
+
+- `N circle`, specify a set of N elliptical detectors on a plane with the pinhole. This is specified with the parameters "Detector full axes..' and 'Detector centres...'
+- `abstract`, specifies only a list of detection direction and the angle of acceptance, treats these detectors as being at infinity, the sizes are specified by 'Location of abstract detector...' and 'Half cone angle...'
+
+Next the type of scan must be specified: 
+ - `rectangular`, A single image centred on the centre of the sample
+ - `rectangular_z`, multiple images at a series of z positions
+ - `rotations`,  A series of images rotating the sample
+ - `line`, A single line scan (specify which axis)
+ - `line_rotations`, A series of z scans while rotating the sample
 
 ```Matlab
-% The maximum number of sample scatters per ray. There is a hard-coded total
-% maximum number of scattering events of 1000 (sample and pinhole plate). Making
-% this unnecessarily large will increase the memory requirements of the
-% simulation.
-maxScatter = 20;
-
-% Type of scan 'line', 'rectangular', or 'single pixel'
-typeScan = 'rectangular';
-
-% Recompile mex files?
-% Required if using on a new computer or if changes to .c files have been made.
-recompile = true;
+%% Set up your virtual microscope
+% Models of the pinhole plate that can be used, for any of the CAD models
+% make sure to set the correct design working distance:
+% - 'cambridge', WD=2.12
+% - 'angular resolution', WD=2
+% - 'cambridge new', WD=2.12
+% - 'crude annular', WD=3
+% - 'normal incidence 3mm', WD=3?
+% - 'N circle'
+% - 'abstract', specifies a detection direction only
+% New models of plate can be added by creating an appropriate CAD file and
+% then writing a function in 'functions/pinhole_plate_import/', and adding
+% it as an option in 'functions/pinhole_import.m' and 
+% 'functions/parsing_functions/parse_pinhole.m' which parses this file. For
+%
+% Type of scan can be:
+%  - 'rectangular', A single image centred on the centre of the sample
+%  - 'rectangular_z', multiple images at a series of z positions
+%  - 'rotations',  A series of images rotating the sample
+%  - 'line', A single line scan (specify which axis)
+%  - 'line_rotations', A series of z scans while rotating the sample
+Design working distance (mm): 4
+Incidence angle (deg): 30
+Type of scan: rectangular
+Number of detectors: 3
+Detector full axes (x1,y1,x2,y2,...): (0.69, 0.6, 0.69, 0.6, 0.69, 0.6)
+Detector centres (x1,y1,x2,y2,...): (2.31, 0, )
+Rotation angles (only needed for 'rotations'/'line_rotations'): (0, 72, 144, 216, 288)
+%Z to use (only needed if 'rectangular_z' scan used): (-1, -, 0.5, -, 2) <- TODO
+STL pinhole model: N circle
+Location of abstract detector (theta, phi): (70, 0)
+Half cone angle of detector: 10 
 ```
 
----
 
 ## Beam/source parameters
 
-The nature of the pinhole beam must be specified. First define the centre of the
-pinhole in the coordinate system of the simulation, in general keep the y and z
-coordinate zero. The the total extent of the pinhole must be specified, there are
-two models for the pinhole, if the model that uses the skimmer as the source is
-being used then the dimension specified here is the true radius of the pinhole,
-if a Gaussian beam profile (default) is being used it is the radius of the region
-over which the beam profile is being modelled (larger than the FWHM of the beam).
+With the exception of the number of rays the source parameters are only important if you wish to model the finite size of the beam spot, the spread of the beam, or the contribution of the effusive beam.
 
-The number of rays used is specified by a combination of: the separation of the
-rays in the pinhole, they are created in a square grid with the specified
-separation; the extent of the beam, defined by `pinhole_r`; the maximum number
-of rays at each location, the total number at each location if the skimmer-source
-model is being used; the FWHM of the Gaussian beam if a beam profile is used.
+The main models of the source are:
+- `Uniform`, which assumes a uniform density of rays emanating from a circle (i.e. a skimmer)
+- `Gaussian`, which assumes a Gaussian distribution of rays at the source
+- `Infinite`, this treats the incoming beam as a single ray and thus ignores the source size. **If in doubt default to this option**
 
-Finally the relative size of the effuse beam must be specified, this is relative
-to the size of the direct beam, i.e. `effuse_size=1` means have the same number of
-rays in both. The effuse beam follows a cosine distribution from the pinhole
-centred on the normal to the pinhole plate.
+Note that an effusive beam may also be modelled, this is a cosine shaped beam coming out of the pinhole and acts as a background signal in many SHeM experiments.
 
 ```Matlab
-
-% Geometry of pinhole. Specify the centre of the pinhole and the maximum radius
-% of the beam that is to be created at the pinhole. When using a directional
-% distribution to model the spread of the beam the radius here is the true
-% radius of the pinhole, when using a parallel beam with a density profile it is
-% the maximum extent of the  
-pinhole_c = [-2.121, 0, 0];
-pinhole_r = 0.005;
-
-% Max number of rays at each location.
-% 30 produces decent 2D images.
-% Making this number too high will make the simulation slow and increase the
-% memory requirements (current configuration 40-80 should work).
-multipl = 40;
-
-% Seperation of the rays (mm), they are arranged in a square grid across the
-% whole of the pinhole beam.
-% 0.0001mm is reasonable for an image.
-ray_sep = 0.0001;
-
-% Should the rays be generated all parallel (true) with a density profile that
-% is representative of the beam when it hits a sample, or (false) should an
-% angular distribution at the pinhole be used to model the spread of the beam.
-% The model for the spread of the beam is not particuarly accurate.
-allParallel = true;
-
-% The FWHM of the density of the beam when it hits the sample (mm). For use when
-% the rays are generated all parallel.
-FWHM = 0.0035;
-
-% How large is the effusive beam (proportion of the size of the main beam). Set
-% to zero if the effusive beam is not to be moddeled
-effuse_size = 1;
+%% Set up your source
+% There are three models of the source, 'Uniform' source at the skimmer, or a
+% 'Gaussian', finally the source may be 'Infinite' which gives the initial
+% beam as a single ray with the rest of the rays generated upon the first
+% scattering event. In the first case provide the maximum angular value, in the second
+% case provide the angular standard deviation. A cosine effuse beam may also be
+% modelled coming from the pinhole.
+Number of Rays: 5000
+Pinhole radius (mm): 0.0005
+Source model: Uniform
+Angular source size (rad): 0.0005
+Source standard deviation (rad): 0.02
+Effuse beam: Off
+Effuse size (relative to the direct beam): 5
 ```
 
 ---
 
-## Pinhole plate parameters
+## Your sample
 
-The accuracy of the pinhole plate must be specified, 'low' should almost always
-be used.
+Some basic options of test sample are built into the code, e.g. `sphere`, `flat`, `circle`. Or you may specify a custom sample from a CAD file, see the [page on generating custom samples](/Creating-custom-samples) for how to create your `.stl` file.
+
+You may also specify the scattering distribution for your sample here, more details on the [scattering distributions page](Scattering-distributions) and instructions also [exist to add new scattering distributions](Adding-a-new-scattering-distribution).
+
+The only inbuilt sample that isn't simply a flat object. Any number of spheres can be specified by giving their radii and there position on the surface.
+
+Note that for CAD based samples automatic alignment will take place (more information in [creating custom samples](Creating-custom-samples)), if you wish to manually align your sample set 'Manual alignment' to `yes`. **Advanced feature**
 
 ```Matlab
-% There are three models of the pinhole plate, varying in accuracy of the
-% triangulation, 'high', 'medium', 'low', I do not believe that it should make
-% much difference which is used. The manipulation of the sample will have to be
-% changed if a new pinhole plate is used.
-plate_accuracy = 'low';
+%% Set up your sample
+% There are a few inbuilt samples or you can provide your own stl/obj file of a
+% sample, options are: 'flat', 'sphere', 'custom', 'photoStereo', 'circle'
+%  - If you are using the 'sphere' option specify the radius of sphere.
+%  - If using the 'flat' option specify the size of the flat square sample.
+%  - If using the 'circle' option specify the radius of the flat circular sample
+%  - If specifying your own sample specify the name and path to the stl file,
+%    please use a file name and path without spaces
+% In general it is advised to avoid manual alignment of the sample
+What type of sample are you useing: sphere
+Scattering: cosine
+Reflectivity: 0.5
+Standard deviation (deg): 0.1
+Sample description: Write something here
+Working distance to place the sample at: 4.4
+Sphere radii (r1, r2, ...) (mm): (0.025, 0.025, 0.025, 0.025)
+Sphere centres (x1, y1, x2, y2, ...) (mm): (0, 0, 0.05, 0.035)
+Circle radius (mm): 2
+Length of side of flat sample: 8
+Custom sample stl file: samples/alternative_design_test_sample.stl
+Manual alignment: no
 ```
 ---
 
-## Parameters for a 1D and 2s scans
+## Scan parameters
 
-The movement between pixels and the range of the scans must be specifed. For a
-line scan the direction must also be specified. 'x' is the horizontal axis, 'z'
-is the vertical axis (which is the y axis when an image is produced), and 'y' is
-corresponds to diagonally moving the sample away from the pinhole plate, with
-the same region of sample in the beam.
+Two sets of scan parameters exist, one for a 2D scan and one for a 1D scan. These are largely self explanatory, however note that for a 1D scan the `y` direction represents what is normally termed a 'z scan'.
 
 ```Matlab
-% Ususally the ranges should go from -x to x. Note that these limits are in the
-% coordiante system of the final image - the x axis of the final image is the
-% inverse of the simulation x axis.
-raster_movment2D = 0.005;
-xrange = [-0.15 0.2];
-zrange = [-0.2 0.2];
+%% Set up your scan
+% This assumes you are doing a 2D rectangular scan centering on the
+% middle on the sample.     
+Pixel seperation (mm): 0.08
+Scan range x (mm): 10
+Scan range y (mm): 10
+Ignore incidence angle in scan pattern: no
 
-%% Parameters for a 1d scan
-% For line scans in the y-direction be careful that the sample doesn't go
-% behind the pinhole plate.
-raster_movment1D = 0.1;
-range1D = [-1.5 5];
-Direction = 'y';
+% This assumes you are doing a 1D scan
+Scan direction: y
+Scan min (mm): -3
+Scan max (mm): 3
+Pixel seperation (mm): 0.05
 ```
 
----
+## Other parameters
 
-## Sample parameters
-
-There are three types of sample that can be used by default. A flat square,
-a analytically modelled sphere sat on a flat square, or a custom sample
-defined in a binary `.stl` file. Which type is specified by `sample_type`.
-
-In the case of a custom sample then the name of the `.stl` file including the
-full path to the file must be specified as must any scaling of the sample and
-a short description of the sample. A scaling of 0.1 makes the imported sample
-10 times bigger and 10 makes the imported sample 10 times smaller.
-
-In the case of a flat sample the size of the square needs to be specified.
-
-In the case of a sphere the radius of the sphere and the size of the square it
-sits on must be specified.
-
-In all cases the scattering off of the sample must be specified:
- - 2 = uniform scattering
- - 1 = normally centred cosine
- - 0 = completely specular
- - between 0 and 1 = a combination of specular and cosine (0.8 means 20% specular)
-
-The distance from the pinhole plate to the sample must also be specified. For the
-cases of a custom sample or a flat sample it is the minimum distance for any point
-on the sample. For the case of an analytic sphere it is the distance between the
-pinhole plate and the flat square the sphere sits on.
+Finally there are a couple of general parameters, first is the label for the output directory (all directories will be automatically numbered). Second is the option to force a recompile of the C code, usually this can be left `false`, turn it to `true` if you have made edits to the C code or have downloaded a new version of the code to the same folder.
 
 ```Matlab
-% The sample file, include the full path
-sample_fname = 'simulations/001_example/example_sample.stl';
-
-% Sample scaling, for if the CAD model had to be made at a larger scale. 10 will
-% make the model 10 times larger.
-scale = 0.2;
-
-% A string giving a brief description of the sample, for use with
-% sample_type = 'custom'
-sample_description = 'An example sample with some topology.';
-
-% What type of sample to use :
-%  'flat'   - A flat square (need to specify square_size)
-%  'sphere' - An anlaytic sphere on a flat square surface (need to specify 
-%             square_size and sphere_r)
-%  'custom' - Uses the CAD model provided in the .stl file
-sample_type = 'flat';
-
-% The level of diffuse scattering for the sample, between 0 and 1, 2 gives a 
-% uniform distribution. This is used for both triangulated surface and the
-% analytic sphere if it is being used.
-diffuse = 1;
-
-% How close should the nearest point of the sample be to the puinhole plate, the
-% defualt is 2.121 to maintain the 45o geometry. If an analytic sphere is being
-% used then this is the distance between the flat surface the sphere sits on and
-% the pinhole plate.
-dist_to_sample = 2.121;
-
-% The radius of the anayltic sphere (mm) (if it being included)
-sphere_r = 0.05;
-
-% If a flat sample is being used or if a sphere on a flat surface what is the 
-% length of the sides of the square.
-square_size = 8;
-```
-
----
-
-## Output and plotting parameters
-
-Where to save data, what to name the files that contain the data and which
-figures to plot. `output_data` specified if to save the data to a `.mat` file
-named by `data_fname`, `saveParams` specifies if the parameters should be saved
-to a text file named by `paramsFile`, `save_to_text` specified if data from
-line scans simulations should be saved to a text file (for plotting 
-or analysis in other software. The starting positions of the rays in the pinhole 
-can be plotted, as can the density of the rays if the Gaussian profile is being 
-used.
-
-```Matlab
-% Where to save figures/data files
-% All figures and output data will be saved to this directory.
-thePath = 'simulations/001_example';
-
-% Which figures to plot
-% The starting positions of the rays and the number of rays at each point
-ray_starting_positions = true;
-plot_density = true;
-
-% Save simulation data to file
-output_data = true;
-data_fname = 'scatteringData';
-saveParams = true;
-paramsFile = 'scatteringParameters.txt';
-% Applies only to line scans, saves in thePath with name 'data_for_plotting.csv'
-save_to_text = true;
+%% Other parameters
+Label for the output directory (no spaces please): B-SHeM_spheres
+Sould the C code be recompiled: false
 ```
