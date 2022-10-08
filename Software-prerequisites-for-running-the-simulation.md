@@ -2,7 +2,7 @@
 
 The simulation is written largely in MATLAB `.m` code, the current version has successfully been run on R2019b.
 
-The simulation makes use of the [Parallel Computing Toolbox](https://uk.mathworks.com/products/parallel-computing.html), the [Image Processing Toolbox](https://uk.mathworks.com/products/image.html), the [Instrument Control Software](https://uk.mathworks.com/products/instrument.html), and the [Phased Array System Toolbox](https://uk.mathworks.com/products/phased-array.html). However, dependence on these can easily be removed and the simulation will still work (though slower and there will be no method for displaying the results for 2D simulations).
+The simulation makes use of the [Parallel Computing Toolbox](https://uk.mathworks.com/products/parallel-computing.html), the [Image Processing Toolbox](https://uk.mathworks.com/products/image.html), the [Instrument Control Software](https://uk.mathworks.com/products/instrument.html), and the [Phased Array System Toolbox](https://uk.mathworks.com/products/phased-array.html). However, dependence on these can be removed by a user with the requisite skills and the simulation will still work (though slower and there will be no method for displaying the results for 2D simulations).
 
 ## Compiling MEX files
 
@@ -14,7 +14,7 @@ Compilation has been tested successfully using:
  - Ubuntu 18.04 with gcc 7.5.0
  - Reported second hand to be working on Mac OS
 
-It should be noted that only only some gcc versions are officially supported with MATLAB and MEX,this has not been found to be an issue with the simulation.
+It should be noted that only only some gcc versions are officially supported with MATLAB and MEX,this has not been found to be an issue with the simulation given the basic range of C features used.
 
 ## Libraries and software packages used
 
@@ -24,7 +24,7 @@ A few libraries and external codes are used along with the ray tracing simulatio
 
 A small pure C library is used for the random number generation [mtwister](https://github.com/ESultanik/mtwister). The use of a pure C library makes the code portable between operating systems.
 
-The library has been edited so that all functions return void allowing them to be run as kernels on Nivida CUDA GPUs.
+The library has been edited so that all functions return void allowing them to potentially be run as kernels on Nivida CUDA GPUs.
 
 ### Parfor progress bar
 
@@ -32,13 +32,17 @@ The progress bar code requires the [Instrument control toolbox](https://www.math
 
 ### Reading of stl files 
 
+TODO...
+
 ## Hardware requirements
 
-The simulation is CPU intensive, though will run on any CPU that can run MATLAB. RAM usage will vary significantly depending on the simulation being run. Increasing the complexity of the sample or increasing the number of rays used per pixel will increase the RAM usage. As a ballpark I recommend there being 2GB of RAM per core being used to run the simulation, and would recommend at least 8GB of RAM on the computer being used.
+The simulation is CPU intensive, though will run on any CPU that can run MATLAB. RAM usage will vary somewhat depending on the simulation being run, however the main limiter on RAM is the RAM hungry nature of MATLAB: it launches new instances of itself to perform parallel computing. Increasing the complexity of the sample or increasing the number of rays used per pixel will increase the RAM usage. As a ballpark I recommend there being 2GB of RAM per core being used to run the simulation, and would recommend at least 8GB of RAM on the computer being used.
 
 ## GNU Octave
 
 The simulation cannot be run in GNU Octave 'as is', there are a number of features used that are not available.
+
+Note this information is out of date and no recent test has been performed [08/10/2022].
 
  - The use of `parfor` is not compatible (there are other ways of parallelising code in Octave).
  - The Octave Forge 'statistics' package is needed.
