@@ -18,3 +18,13 @@ The Matlab data file contains three structured data types containing the key par
   + `source_model`: which model of the virtual source is used. 'Uniform' or 'Gaussian' currently
   + `pinhole_r`: radius of the pinhole
   `pinhole_c: centre of the pinhole [x, y] in the simulation coordinate system, the z coordinate is defined to be at 0
+
+### Line scans
+
+For line scans `beam_param` is the same, but `param` and `im` are slightly different: `im.single`, `im.multiple`, `im.effuse` contain 1D arrays and there is only one `raster_movement` to specify. For line scans `param` contains
+
+* `param`
+  + `sample_positions`: positions of the sample (mm) along the axis that is being scanned
+  + `axis`: the axis which is being scanned (note 'y' is the simulation axis that corresponds to an experimental 'z scan')
+  + `z_sample_to_detector`: the z distance from the sample to the detector/pinhole plane,  can be termed the "perpendicular working distance"
+  + `rays_per_pixel`: the number of rays per pixel used in the simulation
