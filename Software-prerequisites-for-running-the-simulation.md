@@ -1,8 +1,8 @@
 ## MATLAB
 
-The simulation is written largely in MATLAB `.m` code, the current version has successfully been run on R2019b.
+The simulation is written largely in MATLAB `.m` code, the current version has successfully been run on R2019b-R2023a.
 
-The simulation makes use of the [Parallel Computing Toolbox](https://uk.mathworks.com/products/parallel-computing.html), the [Image Processing Toolbox](https://uk.mathworks.com/products/image.html), the [Instrument Control Software](https://uk.mathworks.com/products/instrument.html), and the [Phased Array System Toolbox](https://uk.mathworks.com/products/phased-array.html). However, dependence on these can be removed by a user with the requisite skills and the simulation will still work (though slower and there will be no method for displaying the results for 2D simulations).
+The simulation makes use of the [Parallel Computing Toolbox](https://uk.mathworks.com/products/parallel-computing.html), the [Image Processing Toolbox](https://uk.mathworks.com/products/image.html), the [Instrument Control Toolbox](https://uk.mathworks.com/products/instrument.html) (for the parallel progress bar only), and the [Phased Array System Toolbox](https://uk.mathworks.com/products/phased-array.html). However, dependence on these can be removed by a user with the requisite skills and the simulation will still work (though slower and there will be no method for displaying the results for 2D simulations).
 
 ## Compiling MEX files
 
@@ -11,7 +11,9 @@ Compilation has been tested successfully using:
 
  - Windows 10 with the [MATLAB Support for MinGW-w64 C/C++ Compiler](https://uk.mathworks.com/matlabcentral/fileexchange/52848-matlab-support-for-mingw-w64-c-c-compiler) Add-On. Using Visual C++ will not work.
  - Fedora 31 with gcc 9.3.1
+ - Fedora 37 with gcc 12.3.1
  - Ubuntu 18.04 with gcc 7.5.0
+ - Ubuntu 22.04 
  - Reported second hand to be working on Mac OS
 
 It should be noted that only only some gcc versions are officially supported with MATLAB and MEX,this has not been found to be an issue with the simulation given the basic range of C features used.
@@ -32,7 +34,7 @@ The progress bar code requires the [Instrument control toolbox](https://www.math
 
 ### Reading of stl files 
 
-TODO...
+The ray tracing code was originally written before stl files could be read into Matlab without 3rd party functions. A specific `stlread.m` function that reads binary stl files is included in the repository (in the `import_3d` folder).
 
 ## Hardware requirements
 
