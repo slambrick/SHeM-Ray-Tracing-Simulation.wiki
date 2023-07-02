@@ -8,7 +8,7 @@ Scattering distributions are ultimately coded in `scatteringDistributions3D.c`, 
 
 The 'default' distribution, and the most common distribution for technological surfaces. No parameters are required for this distribution. The outgoing direction is independent of the incident direction. The outgoing direction has a probability weighting of `cos(theta)` where `theta` is the angle to the surface normal (the solid angle is also taken into account, giving $I\propto\cos(\theta)\sin(\theta)$.
 
-![](todo)
+![cosine distriution](pics/cosine.png)
 
 The function used by diffuse scattering is called `cosine`. The standard material used for diffuse scattering is termed `diffuse`, this may be set in `ray_tracing_parameters.txt`.
 
