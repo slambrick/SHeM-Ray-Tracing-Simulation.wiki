@@ -22,6 +22,10 @@ It should be noted that only only some gcc versions are officially supported wit
 
 A few libraries and external codes are used along with the ray tracing simulation. 
 
+### Python diffraction pattern plotting
+
+The [SHeM Diffraction Analysis](doi.org/10.5281/zenodo.8063178) code is used by a secondary script to plot 2D diffraction patterns. If you are performing 2D diffraction pattern simulations then you will probably want to download [that repository](https://github.com/slambrick/SHeM-diffraction-analysis) into the ray tracing directory on your computer.
+
 ### Mersenne twister libaray
 
 A small pure C library is used for the random number generation [mtwister](https://github.com/ESultanik/mtwister). The use of a pure C library makes the code portable between operating systems.
@@ -31,6 +35,8 @@ The library has been edited so that all functions return void allowing them to p
 ### Parfor progress bar
 
 The progress bar code requires the [Instrument control toolbox](https://www.mathworks.com/products/instrument.html) for Matlab in order to run.
+
+Up to date versions of Matlab may have trouble with the progress bar, I am investigating this, but for now this feature has been disabled.
 
 ### Reading of stl files 
 
