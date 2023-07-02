@@ -18,7 +18,7 @@ The function used by diffuse scattering is called `cosine`. The standard materia
 
 Uniform scattering also has the outgoing direction independent of the incident direction, however it dispenses with the cosine term, thus making every outgoing direction equally likely. This is not a distribution that models any physical process in atom scattering, but is useful for testing geometries and accounting for geometric factors in detection probabilities.
 
-$$I \propto \d\Omega\propto \sin\theta$$
+$$I \propto \mathrm{d}\Omega\propto \sin\theta$$
 
 The function used by uniform scattering is called `uniform`. The standard material used for uniform scattering is termed `uniform`, this may be set in `ray_tracing_parameters.txt`.
 
