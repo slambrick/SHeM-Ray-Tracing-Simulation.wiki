@@ -2,7 +2,11 @@ There are a number of scattering distributions built into the ray tracing. Given
 
 Scattering distributions are ultimately coded in `scatteringDistributions3D.c`, where the 'function' is defined. Any sample, or part of a sample, has a 'material' associated with it. That 'material' states which of the distribution functions should be used. In the sample data structure each element of the sample is given a 'composition', and the sample overall has a list of materials associated with it. The 'composition' is a string which identifies which of the 'materials' the element is composed of. 
 
-# Parameters choosing a distribution
+# The sample data structure
+
+Samples (and sometimes pinhole plates) in the ray tracing simulation are defined using the `TriagSurface` Matlab class. 
+
+...
 
 # Diffuse scattering
 
